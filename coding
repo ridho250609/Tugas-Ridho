@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern Portfolio</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg, #0f172a, #1e293b, #111827);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container{
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .sidebar{
+      width: 100%;
+      padding: 25px 8%;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    nav ul{
+      display: flex;
+      gap: 35px;
+      list-style: none;
+    }
+
+    nav ul li a{
+      text-decoration: none;
+      color: #e2e8f0;
+      font-size: 16px;
+      font-weight: 500;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    nav ul li a::after{
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0%;
+      height: 2px;
+      background: #38bdf8;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover{
+      color: #38bdf8;
+    }
+
+    nav ul li a:hover::after{
+      width: 100%;
+    }
+
+    /* Hero */
+    .content{
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 140px 8% 80px;
+    }
+
+    .hero{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+      width: 100%;
+      max-width: 1200px;
+      flex-wrap: wrap;
+    }
+
+    .hero img{
+      width: 420px;
+      max-width: 100%;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 25px rgba(56,189,248,0.3));
+    }
+
+    @keyframes float{
+      0%{
+        transform: translateY(0px);
+      }
+      50%{
+        transform: translateY(-15px);
+      }
+      100%{
+        transform: translateY(0px);
+      }
+    }
+
+    .hero-content{
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .hero-content h1{
+      font-size: 58px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 15px;
+      background: linear-gradient(to right, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content h2{
+      font-size: 24px;
+      color: #cbd5e1;
+      margin-bottom: 25px;
+      font-weight: 500;
+    }
+
+    .hero-content p{
+      color: #94a3b8;
+      line-height: 1.9;
+      margin-bottom: 35px;
+      max-width: 600px;
+    }
+
+    .action-btn{
+      display: inline-block;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: 0.3s;
+      box-shadow: 0 10px 25px rgba(56,189,248,0.3);
+    }
+
+    .action-btn:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(56,189,248,0.5);
+    }
+
+    /* Footer */
+    .footer{
+      width: 100%;
+      padding: 25px;
+      background: rgba(255,255,255,0.04);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    footer ul{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    footer ul li{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #cbd5e1;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    footer ul li:hover{
+      transform: translateY(-3px);
+      color: #38bdf8;
+    }
+
+    footer ul li img{
+      width: 24px;
+      height: 24px;
+    }
+
+    /* Responsive */
+    @media(max-width: 900px){
+
+      .hero{
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-content h1{
+        font-size: 42px;
+      }
+
+      .hero-content h2{
+        font-size: 20px;
+      }
+
+      nav ul{
+        gap: 18px;
+      }
+
+      nav ul li a{
+        font-size: 14px;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+
+
+
+
+
+
+
+
+
+<body>      
+<h1>Data Siswa</h1>
+
+    
+
+  <div class="container">
+
+    <!-- Navbar -->
+    <div class="sidebar">
+      <nav>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Portfolio</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <main class="content">
+      <section class="hero">
+
+        <img src="https://png.pngtree.com/png-vector/20220815/ourlarge/pngtree-young-man-programmer-working-on-computer-with-code-on-screen-png-image_5870394.png">
+ 
+<p>Nama: Muhammad Ridho</p>
+ <p>Kelas: X RPL </p>
+
+
+        <div class="hero-content">
+          <h1>Creative Developer</h1>
+
+          <h2>Junior Content Writer at Dicoding</h2>
+
+          <p>
+            Saya adalah seseorang yang tertarik pada dunia teknologi,
+            desain, dan pengembangan web modern. Fokus saya adalah
+            membuat tampilan website yang elegan, responsive,
+            dan nyaman dilihat di semua perangkat.
+          </p>
+
+          <a href="#" class="action-btn">Profile Saya</a>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <div class="footer">
+      <footer>
+        <ul>
+          <li>
+            <img src="https://th.bing.com/th/id/R.92a01a78c61631d7fedb6d40ce726773?rik=hkbzl7Hk2U9v9Q&riu=http%3a%2f%2ffreelogopng.com%2fimages%2fall_img%2f1658588965instagram-logo-png-transparent-background.png&ehk=GrBkRaRpF8FyDncFS9k8MBJ53D7xMGh8JHEpfbdKZwY%3d&risl=&pid=ImgRaw&r=0" alt="">
+            <p>Instagram</p>
+          </li>
+
+          <li>
+            <img src="https://freepnglogo.com/images/all_img/facebook-logo.png" alt="">
+            <p>Facebook</p>
+          </li>
+
+          <li>
+            <img src="https://static.vecteezy.com/system/resources/previews/018/930/745/original/twitter-logo-twitter-icon-transparent-free-free-png.png" alt="">
+            <p>Twitter</p>
+          </li>
+
+          <li>
+            <img src="https://toppng.com/uploads/preview/telegram-logo-transparent-11661551249dmdku54iog.png" alt="">
+            <p>Telegram</p>
+          </li>
+        </ul>
+      </footer>
+    </div>
+
+  </div>
+
+</body>
+</html>
